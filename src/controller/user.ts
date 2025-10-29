@@ -13,7 +13,6 @@ export function UserController() {
       nome: usuario.getNome(),
       telefone: usuario.getTelefone(),
       email: usuario.getEmail(),
-      idade: usuario.getIdade(),
     }));
 
     res.json(usuariosSemSenha);
@@ -45,7 +44,6 @@ export function UserController() {
           nome: usuarioAtualizado.getNome(),
           telefone: usuarioAtualizado.getTelefone(),
           email: usuarioAtualizado.getEmail(),
-          idade: usuarioAtualizado.getIdade(),
         },
       });
     } catch (e: any) {
@@ -65,7 +63,6 @@ export function UserController() {
           nome: usuario.getNome(),
           telefone: usuario.getTelefone(),
           email: usuario.getEmail(),
-          idade: usuario.getIdade(),
         },
       });
     } catch (e: any) {
@@ -84,36 +81,6 @@ export function UserController() {
         nome: usuario.getNome(),
         telefone: usuario.getTelefone(),
         email: usuario.getEmail(),
-        idade: usuario.getIdade(),
-      }));
-      return res.status(200).json(usuariosSemSenha);
-    }
-
-    // Filtro por faixa etária (retorna lista)
-    if (idadeMin && idadeMax) {
-      const min = parseInt(idadeMin as string);
-      const max = parseInt(idadeMax as string);
-      const usuarios = service.filtrarUsuariosPorFaixaEtaria(min, max);
-      const usuariosSemSenha = usuarios.map((usuario) => ({
-        id: usuario.getId(),
-        nome: usuario.getNome(),
-        telefone: usuario.getTelefone(),
-        email: usuario.getEmail(),
-        idade: usuario.getIdade(),
-      }));
-      return res.status(200).json(usuariosSemSenha);
-    }
-
-    // Filtro por idade exata (retorna lista)
-    if (idade) {
-      const idadeNumero = parseInt(idade as string);
-      const usuarios = service.filtrarUsuariosPorIdade(idadeNumero);
-      const usuariosSemSenha = usuarios.map((usuario) => ({
-        id: usuario.getId(),
-        nome: usuario.getNome(),
-        telefone: usuario.getTelefone(),
-        email: usuario.getEmail(),
-        idade: usuario.getIdade(),
       }));
       return res.status(200).json(usuariosSemSenha);
     }

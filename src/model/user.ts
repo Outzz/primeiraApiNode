@@ -7,7 +7,6 @@ export class User {
     private telefone: string,
     private email: string,
     private senha: string,
-    private idade?: number
   ) {
     if (!nome) throw new Error("nome obrigatório");
     if (!telefone) throw new Error("telefone obrigatório");
@@ -22,11 +21,10 @@ export class User {
     telefone: string,
     email: string,
     senha: string,
-    idade?: number
   ) {
     const id = crypto.randomUUID();
     const hashedPassword = bcrypt.hashSync(senha);
-    return new User(id, nome, telefone, email, hashedPassword, idade);
+    return new User(id, nome, telefone, email, hashedPassword);
   }
 
   verifyPassword(senha: string): boolean {
@@ -44,10 +42,6 @@ export class User {
 
   getTelefone(): string {
     return this.telefone;
-  }
-
-  getIdade(): number | undefined {
-    return this.idade;
   }
 
   getEmail(): string {
@@ -74,9 +68,5 @@ export class User {
   setSenha(senha: string): void {
     const hashedPassword = bcrypt.hashSync(senha);
     this.senha = hashedPassword;
-  }
-
-  setIdade(idade: number): void {
-    this.idade = idade;
   }
 }
